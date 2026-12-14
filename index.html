@@ -1,0 +1,573 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>JejakListrik — Pemantau Konsumsi &amp; Jejak Karbon Listrik (SDG 7)</title>
+  <meta
+    name="description"
+    content="Aplikasi Android JejakListrik membantu penghuni rumah dan kos memantau estimasi kWh, biaya listrik, emisi CO2, dan simulasi hemat energi sesuai SDG 7."
+  />
+  <link
+    rel="icon"
+    type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath fill='%232E7D5B' fill-rule='evenodd' d='M52,10 C55,18 64,27 64,41 C64,53 56,64 50,72 C44,64 36,53 36,41 C36,27 49,21 52,10 Z M52,23 L45,35 L49.5,35 L44.5,43 L49.5,43 L45,51 L49.5,51 L48.5,61 L55.5,48 L51.5,48 L56,40 L51.5,40 L55.5,32 L51.8,32 Z'/%3E%3Cpath fill='%2365C144' d='M78.37,33.83 A36,36 0 1,1 21.63,33.83 A34,34 0 1,0 78.37,33.83 Z'/%3E%3C/svg%3E"
+  />
+  <link rel="stylesheet" href="./style.css" />
+  <script src="./script.js" defer></script>
+</head>
+<body>
+  <!-- Navbar -->
+  <header class="navbar" id="top">
+    <div class="container nav-inner">
+      <a href="#top" class="brand" aria-label="Beranda JejakListrik">
+        <svg class="brand-logo" viewBox="0 0 100 100" aria-hidden="true">
+          <defs>
+            <linearGradient id="navLogoGrad" x1="20%" y1="30%" x2="80%" y2="78%">
+              <stop offset="0%" stop-color="#65C144" />
+              <stop offset="55%" stop-color="#2E7D5B" />
+              <stop offset="100%" stop-color="#157A76" />
+            </linearGradient>
+          </defs>
+          <path
+            fill="url(#navLogoGrad)"
+            fill-rule="evenodd"
+            d="M52,10 C55,18 64,27 64,41 C64,53 56,64 50,72 C44,64 36,53 36,41 C36,27 49,21 52,10 Z M52,23 L45,35 L49.5,35 L44.5,43 L49.5,43 L45,51 L49.5,51 L48.5,61 L55.5,48 L51.5,48 L56,40 L51.5,40 L55.5,32 L51.8,32 Z"
+          />
+          <path
+            fill="url(#navLogoGrad)"
+            d="M78.37,33.83 A36,36 0 1,1 21.63,33.83 A34,34 0 1,0 78.37,33.83 Z"
+          />
+        </svg>
+        <span class="brand-text">
+          <strong>JejakListrik</strong>
+          <small>SDG 7 • Energi Bersih</small>
+        </span>
+      </a>
+
+      <button
+        type="button"
+        class="nav-toggle"
+        id="navToggle"
+        aria-label="Buka menu navigasi"
+        aria-expanded="false"
+        aria-controls="navMenu"
+      >
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+
+      <nav class="nav-links" id="navMenu" aria-label="Navigasi utama">
+        <a href="#tentang">Tentang</a>
+        <a href="#fitur">Fitur</a>
+        <a href="#simulasi">Simulasi</a>
+        <a href="#download" class="nav-cta">Download</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- 1. Hero Section -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <div class="pill-badge">
+            <span class="dot"></span>
+            SDG 7: Affordable and Clean Energy
+          </div>
+          <h1>
+            Pantau Listrik Rumah &amp; Kos,
+            <span>Cegah Tagihan &amp; Token Membengkak.</span>
+          </h1>
+          <p class="hero-desc">
+            <strong>JejakListrik</strong> membantu penghuni rumah dan kos mencatat
+            perangkat elektronik, menghitung estimasi kWh, biaya Rupiah, serta emisi
+            karbon CO<sub>2</sub> bulanan, lengkap dengan simulator pengurangan jam pakai.
+          </p>
+
+          <div class="hero-actions">
+            <a
+              href="./downloads/JejakListrik-v1.0.apk"
+              class="btn btn-primary js-apk-download"
+              download="JejakListrik-v1.0.apk"
+            >
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                <polyline points="7 10 12 15 17 10" />
+                <line x1="12" y1="15" x2="12" y2="3" />
+              </svg>
+              Download APK
+            </a>
+            <a href="#simulasi" class="btn btn-secondary">
+              Lihat Simulasi
+            </a>
+          </div>
+
+          <div class="hero-meta">
+            <span>Android 7.0+ (API 24)</span>
+            <span>•</span>
+            <span>Mendukung Prabayar &amp; Pascabayar</span>
+            <span>•</span>
+            <span>Gratis &amp; Sinkron Cloud</span>
+          </div>
+        </div>
+
+        <!-- Mockup Ringkasan Aplikasi -->
+        <div class="hero-mockup" aria-label="Pratinjau ringkasan aplikasi JejakListrik">
+          <div class="phone-frame">
+            <div class="phone-notch"></div>
+            <div class="phone-header">
+              <div>
+                <p class="phone-greet">Halo, Penghuni Kos</p>
+                <p class="phone-sub">Profil 1.300 VA • Prabayar</p>
+              </div>
+              <span class="status-chip">Aman</span>
+            </div>
+
+            <div class="phone-hero-card">
+              <span class="card-label">Estimasi Pemakaian Bulan Ini</span>
+              <div class="big-metric">
+                <strong>21,45</strong>
+                <span>kWh/bulan</span>
+              </div>
+              <div class="sub-metrics">
+                <div class="sub-box">
+                  <small>Estimasi Token</small>
+                  <strong>Rp 30.989</strong>
+                </div>
+                <div class="sub-box">
+                  <small>Emisi CO<sub>2</sub></small>
+                  <strong>18,66 kg</strong>
+                </div>
+              </div>
+            </div>
+
+            <div class="phone-card">
+              <div class="phone-card-head">
+                <span>Target Bulanan (150 kWh)</span>
+                <strong>14%</strong>
+              </div>
+              <div class="progress-track">
+                <div class="progress-fill" style="width: 14%;"></div>
+              </div>
+            </div>
+
+            <div class="phone-card">
+              <div class="phone-card-head">
+                <span>Perangkat Paling Boros</span>
+                <span class="amber-pill">50% total</span>
+              </div>
+              <div class="top-device-row">
+                <div class="device-icon-badge" aria-hidden="true">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M12 12c0-3 2.5-5.5 5.5-5.5a2.5 2.5 0 0 1 0 5H12Z"/>
+                    <path d="M12 12c3 0 5.5 2.5 5.5 5.5a2.5 2.5 0 0 1-5 0V12Z"/>
+                    <path d="M12 12c0 3-2.5 5.5-5.5 5.5a2.5 2.5 0 0 1 0-5H12Z"/>
+                    <path d="M12 12c-3 0-5.5-2.5-5.5-5.5a2.5 2.5 0 0 1 5 0V12Z"/>
+                  </svg>
+                </div>
+                <div>
+                  <strong>Kipas Angin</strong>
+                  <small>45 W × 8 jam/hari • 10,80 kWh/bln</small>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. Latar Belakang & SDG 7 -->
+    <section class="section" id="tentang">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-tag">Latar Belakang &amp; Misi</span>
+          <h2>Mengapa JejakListrik Dibuat?</h2>
+          <p>
+            Penghuni rumah dan kos sering kaget saat token listrik cepat habis atau tagihan
+            naik mendadak karena tidak tahu perangkat mana yang paling boros daya dan berapa
+            besar dampak karbonnya.
+          </p>
+        </div>
+
+        <div class="sdg-grid">
+          <article class="card problem-card">
+            <div class="icon-circle amber">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2" />
+              </svg>
+            </div>
+            <h3>Masalah di Rumah &amp; Kos</h3>
+            <p>
+              Tanpa pencatatan daya (<em>watt × jam pakai</em>), perangkat kecil yang
+              menyala lama atau tetap tercolok dalam mode standby perlahan menyedot kuota
+              kWh bulanan dan memperbesar jejak karbon.
+            </p>
+          </article>
+
+          <article class="card">
+            <div class="icon-circle green">
+              <span class="sdg-num">7.1</span>
+            </div>
+            <h3>SDG Target 7.1 — Energi Terjangkau</h3>
+            <p>
+              Membantu pengguna memahami struktur biaya listrik sesuai golongan VA PLN,
+              tarif per kWh, dan mode bayar (Prabayar/Pascabayar) agar anggaran energi
+              tetap terkendali.
+            </p>
+          </article>
+
+          <article class="card">
+            <div class="icon-circle green">
+              <span class="sdg-num">7.3</span>
+            </div>
+            <h3>SDG Target 7.3 — Efisiensi Energi</h3>
+            <p>
+              Mendorong efisiensi pemakaian listrik rumah tangga melalui pemeringkatan
+              perangkat terboros, target kWh bulanan, edukasi hemat energi, dan simulasi
+              pengurangan jam pakai.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Fitur Utama -->
+    <section class="section section-alt" id="fitur">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-tag">Fitur Utama Aplikasi</span>
+          <h2>Dirancang Sederhana untuk Kebiasaan Hemat Sehari-hari</h2>
+          <p>
+            Seluruh perhitungan otomatis mengikuti golongan daya listrik dan kebiasaan
+            pemakaian di kamar kos maupun rumah tangga.
+          </p>
+        </div>
+
+        <div class="features-grid">
+          <article class="card feature-card">
+            <div class="icon-circle green">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="3" y="3" width="7" height="9" rx="1" />
+                <rect x="14" y="3" width="7" height="5" rx="1" />
+                <rect x="14" y="12" width="7" height="9" rx="1" />
+                <rect x="3" y="16" width="7" height="5" rx="1" />
+              </svg>
+            </div>
+            <h3>Dashboard Beranda</h3>
+            <p>
+              Ringkasan total kWh bulanan, estimasi biaya token/tagihan, emisi CO<sub>2</sub>,
+              progres target bulanan, serta sorotan perangkat paling boros.
+            </p>
+          </article>
+
+          <article class="card feature-card">
+            <div class="icon-circle green">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="2" y="3" width="20" height="14" rx="2" />
+                <line x1="8" y1="21" x2="16" y2="21" />
+                <line x1="12" y1="17" x2="12" y2="21" />
+              </svg>
+            </div>
+            <h3>Manajemen Perangkat CRUD</h3>
+            <p>
+              Tambah, lihat daftar, ubah, dan hapus perangkat elektronik lengkap dengan
+              pencarian, pengurutan terboros, daya standby, serta catatan pemakaian.
+            </p>
+          </article>
+
+          <article class="card feature-card">
+            <div class="icon-circle amber">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="4" y1="21" x2="4" y2="14" />
+                <line x1="4" y1="10" x2="4" y2="3" />
+                <line x1="12" y1="21" x2="12" y2="12" />
+                <line x1="12" y1="8" x2="12" y2="3" />
+                <line x1="20" y1="21" x2="20" y2="16" />
+                <line x1="20" y1="12" x2="20" y2="3" />
+                <line x1="2" y1="14" x2="6" y2="14" />
+                <line x1="10" y1="8" x2="14" y2="8" />
+                <line x1="18" y1="16" x2="22" y2="16" />
+              </svg>
+            </div>
+            <h3>Detail &amp; Slider Simulasi Hemat</h3>
+            <p>
+              Geser slider pengurangan jam pakai kelipatan 0,5 jam untuk melihat potensi
+              hemat kWh, Rupiah, dan CO<sub>2</sub>, lalu terapkan langsung ke perangkat.
+            </p>
+          </article>
+
+          <article class="card feature-card">
+            <div class="icon-circle green">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z" />
+                <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12" />
+              </svg>
+            </div>
+            <h3>Edukasi Eco &amp; Profil Listrik</h3>
+            <p>
+              Berisi ringkasan SDG 7, tips hemat energi, pilihan golongan daya VA,
+              tarif/kWh, mode Prabayar/Pascabayar, dan pengaturan target bulanan.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Contoh Perhitungan & Simulator Interaktif Mini -->
+    <section class="section" id="simulasi">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-tag">Contoh Skenario &amp; Simulator Web</span>
+          <h2>Uji Hitungan Kos 1.300 VA (Rp 1.444,70/kWh)</h2>
+          <p>
+            Simulasi ini menggunakan rumus yang sama persis dengan aplikasi Android
+            JejakListrik (asumsi 30 hari/bulan &amp; faktor emisi 0,87 kg CO<sub>2</sub>/kWh).
+          </p>
+        </div>
+
+        <div class="sim-layout">
+          <!-- Tabel Skenario 4 Perangkat -->
+          <div class="card sim-table-card">
+            <div class="sim-card-head">
+              <h3>Daftar Perangkat Skenario Kos</h3>
+              <span class="tariff-badge">1.300 VA • Rp 1.444,70/kWh</span>
+            </div>
+
+            <div class="device-table">
+              <div class="device-row device-row-head">
+                <span>Perangkat</span>
+                <span>Daya &amp; Durasi</span>
+                <span>Konsumsi/Bln</span>
+              </div>
+              <div class="device-row highlight-row">
+                <span>
+                  <strong>Kipas Angin</strong>
+                  <em class="tag-boros">Terboros</em>
+                </span>
+                <span id="fanSpecText">45 W • 8 jam/hari</span>
+                <strong id="fanKwhText">10,8 kWh</strong>
+              </div>
+              <div class="device-row">
+                <span><strong>Laptop</strong></span>
+                <span>45 W • 6 jam/hari</span>
+                <strong>8,1 kWh</strong>
+              </div>
+              <div class="device-row">
+                <span><strong>Tablet</strong></span>
+                <span>15 W • 3 jam/hari</span>
+                <strong>1,35 kWh</strong>
+              </div>
+              <div class="device-row">
+                <span><strong>HP</strong></span>
+                <span>10 W • 4 jam/hari</span>
+                <strong>1,2 kWh</strong>
+              </div>
+            </div>
+
+            <div class="total-summary-grid">
+              <div class="summary-item">
+                <small>Total Pemakaian Awal</small>
+                <strong>21,45 kWh/bln</strong>
+              </div>
+              <div class="summary-item">
+                <small>Estimasi Biaya Awal</small>
+                <strong>Rp 30.989</strong>
+              </div>
+              <div class="summary-item">
+                <small>Emisi CO<sub>2</sub> Awal</small>
+                <strong>18,66 kg CO<sub>2</sub></strong>
+              </div>
+            </div>
+          </div>
+
+          <!-- Simulator Interaktif Slider Kipas Angin -->
+          <div class="card sim-interactive-card">
+            <div class="sim-card-head">
+              <h3>Simulator Hemat: Kipas Angin (45 W)</h3>
+              <span class="reduce-pill" id="reduceLabel">Kurangi 2 jam/hari</span>
+            </div>
+
+            <p class="sim-helper">
+              Geser slider di bawah untuk mengurangi jam pemakaian harian Kipas Angin
+              (kelipatan 0,5 jam dari pemakaian awal 8 jam/hari).
+            </p>
+
+            <div class="slider-wrap">
+              <label for="fanReductionSlider" class="sr-only">
+                Pengurangan jam pakai Kipas Angin per hari
+              </label>
+              <input
+                id="fanReductionSlider"
+                type="range"
+                min="0"
+                max="8"
+                step="0.5"
+                value="2"
+              />
+              <div class="slider-scale">
+                <span>0 jam</span>
+                <span>2 jam</span>
+                <span>4 jam</span>
+                <span>6 jam</span>
+                <span>8 jam</span>
+              </div>
+            </div>
+
+            <div class="preset-chips" role="group" aria-label="Pilih cepat pengurangan jam">
+              <button type="button" class="chip-btn" data-hours="0">0 jam</button>
+              <button type="button" class="chip-btn" data-hours="1">1 jam</button>
+              <button type="button" class="chip-btn active" data-hours="2">2 jam</button>
+              <button type="button" class="chip-btn" data-hours="4">4 jam</button>
+            </div>
+
+            <div class="savings-panel">
+              <div class="savings-title">Potensi Penghematan per Bulan</div>
+              <div class="savings-grid">
+                <div class="saving-box">
+                  <small>Hemat Energi</small>
+                  <strong id="savedKwh">2,7 kWh</strong>
+                </div>
+                <div class="saving-box">
+                  <small>Hemat Biaya</small>
+                  <strong id="savedCost">Rp 3.901</strong>
+                </div>
+                <div class="saving-box">
+                  <small>Kurangi Emisi</small>
+                  <strong id="savedCo2">2,35 kg CO<sub>2</sub></strong>
+                </div>
+              </div>
+            </div>
+
+            <div class="after-sim-row">
+              <div>
+                <small>Jam pakai baru Kipas Angin</small>
+                <strong id="newFanHours">6 jam/hari</strong>
+              </div>
+              <div>
+                <small>Total Kos Setelah Hemat</small>
+                <strong id="newTotalSummary">18,75 kWh • Rp 27.088 • 16,31 kg CO<sub>2</sub></strong>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Section Download APK & Panduan Instalasi -->
+    <section class="section section-alt" id="download">
+      <div class="container">
+        <div class="download-box card">
+          <div class="download-info">
+            <span class="section-tag">Unduh Aplikasi</span>
+            <h2>Mulai Pantau Pemakaian Listrikmu Sekarang</h2>
+            <p>
+              Pasang aplikasi Android <strong>JejakListrik</strong> langsung di ponselmu
+              untuk mulai mencatat perangkat elektronik, mengatur target kWh, dan
+              mensimulasikan penghematan.
+            </p>
+
+            <div class="apk-meta-list">
+              <div class="apk-meta-item">
+                <small>Nama File</small>
+                <strong>JejakListrik-v1.0.apk</strong>
+              </div>
+              <div class="apk-meta-item">
+                <small>Minimum OS</small>
+                <strong>Android 7.0 (API 24+)</strong>
+              </div>
+              <div class="apk-meta-item">
+                <small>Tema SDG</small>
+                <strong>SDG 7 (Clean Energy)</strong>
+              </div>
+            </div>
+
+            <div class="download-actions">
+              <a
+                href="./downloads/JejakListrik-v1.0.apk"
+                class="btn btn-primary btn-lg js-apk-download"
+                download="JejakListrik-v1.0.apk"
+              >
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                  <polyline points="7 10 12 15 17 10" />
+                  <line x1="12" y1="15" x2="12" y2="3" />
+                </svg>
+                Download APK (JejakListrik-v1.0.apk)
+              </a>
+              <p class="download-status" id="downloadStatus" role="status" aria-live="polite"></p>
+            </div>
+          </div>
+
+          <div class="install-steps">
+            <h3>3 Langkah Instalasi di Android</h3>
+            <ol>
+              <li>
+                <span class="step-num">1</span>
+                <div>
+                  <strong>Unduh File APK</strong>
+                  <p>Tekan tombol <em>Download APK</em> untuk menyimpan <code>JejakListrik-v1.0.apk</code> ke perangkat Android kamu.</p>
+                </div>
+              </li>
+              <li>
+                <span class="step-num">2</span>
+                <div>
+                  <strong>Izinkan "Install unknown apps"</strong>
+                  <p>Buka file APK dari notifikasi/File Manager, lalu izinkan pemasangan dari browser atau manajer berkas jika diminta.</p>
+                </div>
+              </li>
+              <li>
+                <span class="step-num">3</span>
+                <div>
+                  <strong>Pasang &amp; Masuk Akun</strong>
+                  <p>Tekan <em>Install</em>, buka aplikasi JejakListrik, lalu masuk dengan akun Google untuk mulai mencatat perangkatmu.</p>
+                </div>
+              </li>
+            </ol>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 6. Footer -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <svg class="brand-logo small" viewBox="0 0 100 100" aria-hidden="true">
+          <defs>
+            <linearGradient id="footerLogoGrad" x1="20%" y1="30%" x2="80%" y2="78%">
+              <stop offset="0%" stop-color="#65C144" />
+              <stop offset="55%" stop-color="#2E7D5B" />
+              <stop offset="100%" stop-color="#157A76" />
+            </linearGradient>
+          </defs>
+          <path
+            fill="url(#footerLogoGrad)"
+            fill-rule="evenodd"
+            d="M52,10 C55,18 64,27 64,41 C64,53 56,64 50,72 C44,64 36,53 36,41 C36,27 49,21 52,10 Z M52,23 L45,35 L49.5,35 L44.5,43 L49.5,43 L45,51 L49.5,51 L48.5,61 L55.5,48 L51.5,48 L56,40 L51.5,40 L55.5,32 L51.8,32 Z"
+          />
+          <path
+            fill="url(#footerLogoGrad)"
+            d="M78.37,33.83 A36,36 0 1,1 21.63,33.83 A34,34 0 1,0 78.37,33.83 Z"
+          />
+        </svg>
+        <div>
+          <strong>JejakListrik</strong>
+          <p>Proyek Aplikasi Android Pemantau Energi Rumah &amp; Kos • Mendukung SDG 7 (Affordable and Clean Energy).</p>
+        </div>
+      </div>
+
+      <div class="footer-links">
+        <a href="#tentang">Tentang</a>
+        <a href="#simulasi">Simulasi</a>
+        <a href="#download">Download APK</a>
+        <a id="githubRepoLink" href="https://github.com/username/jejaklistrik" target="_blank" rel="noopener noreferrer">
+          Repository GitHub ↗
+        </a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
