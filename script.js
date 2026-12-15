@@ -5,7 +5,8 @@
 // disimpan di dalam repo GitHub Pages, atau ganti dengan URL GitHub Releases.
 const APK_DOWNLOAD_URL = "./downloads/JejakListrik-v1.0.apk";
 const APK_FILE_NAME = "JejakListrik-v1.0.apk";
-const GITHUB_REPO_URL = "https://github.com/username/jejaklistrik";
+const GITHUB_REPO_URL = "https://github.com/ah-badrr/jejakListrikWeb";
+const THEME_STORAGE_KEY = "jejakListrikTheme";
 
 // =========================================================================
 // Konstanta Skenario Uji Kos 1.300 VA (Sesuai EnergyCalculator.kt)
@@ -66,6 +67,37 @@ function initMobileNav() {
       menu.classList.remove("open");
       toggle.setAttribute("aria-expanded", "false");
     });
+  });
+}
+
+function initThemeToggle() {
+  const toggle = document.getElementById("themeToggle");
+  if (!toggle) return;
+
+  let savedTheme = null;
+  try {
+    savedTheme = window.localStorage.getItem(THEME_STORAGE_KEY);
+  } catch (error) {
+    console.warn("Preferensi tema tidak dapat dibaca dari penyimpanan lokal.", error);
+  }
+
+  function setTheme(isDark) {
+    document.documentElement.dataset.theme = isDark ? "dark" : "light";
+    toggle.setAttribute("aria-pressed", String(isDark));
+    const label = isDark ? "Beralih ke mode terang" : "Beralih ke mode gelap";
+    toggle.setAttribute("aria-label", label);
+    toggle.setAttribute("title", label);
+
+    try {
+      window.localStorage.setItem(THEME_STORAGE_KEY, isDark ? "dark" : "light");
+    } catch (error) {
+      console.warn("Preferensi tema tidak dapat disimpan di penyimpanan lokal.", error);
+    }
+  }
+
+  setTheme(savedTheme === "dark");
+  toggle.addEventListener("click", () => {
+    setTheme(document.documentElement.dataset.theme !== "dark");
   });
 }
 
@@ -133,6 +165,7 @@ function initSimulator() {
 }
 
 document.addEventListener("DOMContentLoaded", () => {
+  initThemeToggle();
   initDownloadAndLinks();
   initMobileNav();
   initSimulator();
